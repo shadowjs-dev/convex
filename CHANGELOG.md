@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.0
+
+### Changed
+
+- Hoisted stateless `TextEncoder`/`TextDecoder` instances in upload helpers.
+
 ## 1.2.0
 
 ### Changed

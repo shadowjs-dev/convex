@@ -327,10 +327,12 @@ async function postWithFetch(
   });
   if (!response.ok) throw new Error(`The upload failed with HTTP ${response.status}.`);
   const bytes = await readBoundedBytes(response, MAX_ANSWER_BYTES, options.signal);
-  const answer = parseAnswer(new TextDecoder().decode(bytes));
+  const answer = parseAnswer(TEXT_DECODER.decode(bytes));
   options.onProgress?.({ loaded: file.size, total: file.size });
   return answer;
 }
+
+const TEXT_DECODER = new TextDecoder();
 
 /**
  * Runs one upload: asks the server for a URL, posts the bytes to it, and returns the storage id.
